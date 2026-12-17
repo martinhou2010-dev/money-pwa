@@ -1,0 +1,149 @@
+/* ===== 基礎：色彩變數、字型、深色模式 ===== */
+
+/* 淺色（預設：極簡現代） */
+:root {
+  --bg: #f4f5f7;
+  --bg-image: none;
+  --card: #ffffff;
+  --card-border: 1px solid transparent;
+  --card-blur: none;
+  --text: #1c1d21;
+  --muted: #8a8f98;
+  --border: #e6e8eb;
+  --track: #eceef1;
+  --chip-bg: #f4f5f7;
+  --chip-border: 1px solid transparent;
+  --primary: #2f6fed;
+  --primary-soft: #e8f0fe;
+  --primary-text: #ffffff;
+  --expense: #e5484d;
+  --income: #30a46c;
+  --warn: #f5a524;
+  --danger: #e5484d;
+  --danger-soft: #fdecec;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --btn-border: none;
+  --btn-shadow: var(--shadow);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-lg: 20px;
+  --summary-bg: linear-gradient(135deg, #2f6fed, #5b4ce0);
+  --summary-text: #ffffff;
+  --summary-border: none;
+  --summary-shadow: 0 8px 20px rgba(47, 111, 237, 0.22);
+  --summary-divider: rgba(255, 255, 255, 0.25);
+  --tabbar-bg: color-mix(in srgb, var(--card) 92%, transparent);
+  --tabbar-border: 1px solid var(--border);
+  --add-btn-bg: var(--primary);
+  --add-btn-color: var(--primary-text);
+  --add-btn-border: none;
+  --add-btn-shadow: 0 4px 14px color-mix(in srgb, var(--primary) 45%, transparent);
+  --toast-bg: #1c1d21;
+  --toast-text: #ffffff;
+  --toast-btn: #7fa7ff;
+  --font-body: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-display: var(--font-body);
+  --font-num: var(--font-body);
+  --tabbar-h: 64px;
+  /* 畫面底部額外留白：避免 Netlify 等網站的浮水印蓋住按鈕。想調整空白高度改這裡就好 */
+  --bottom-extra: 20px;
+  --safe-bottom: calc(env(safe-area-inset-bottom) + var(--bottom-extra));
+  color-scheme: light;
+}
+
+/* 深色：使用者手動選擇 */
+:root[data-theme="dark"] {
+  --bg: #16181d;
+  --card: #22252b;
+  --card-border: 1px solid rgba(255, 255, 255, 0.06);
+  --text: #eceef1;
+  --muted: #9097a1;
+  --border: #33373e;
+  --track: #2e3238;
+  --chip-bg: #1a1d23;
+  --primary: #5b8cff;
+  --primary-soft: #263555;
+  --primary-text: #ffffff;
+  --expense: #ff6b6f;
+  --income: #4cc38a;
+  --danger-soft: #3d2426;
+  --shadow: none;
+  --summary-bg: linear-gradient(135deg, #2756c7, #4e3fc4);
+  --summary-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --toast-bg: #eceef1;
+  --toast-text: #16181d;
+  --toast-btn: #2f6fed;
+  color-scheme: dark;
+}
+
+/* 深色：跟隨系統（且使用者沒有手動選淺色） */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181d;
+    --card: #22252b;
+    --card-border: 1px solid rgba(255, 255, 255, 0.06);
+    --text: #eceef1;
+    --muted: #9097a1;
+    --border: #33373e;
+    --track: #2e3238;
+    --chip-bg: #1a1d23;
+    --primary: #5b8cff;
+    --primary-soft: #263555;
+    --primary-text: #ffffff;
+    --expense: #ff6b6f;
+    --income: #4cc38a;
+    --danger-soft: #3d2426;
+    --shadow: none;
+    --summary-bg: linear-gradient(135deg, #2756c7, #4e3fc4);
+    --summary-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    --toast-bg: #eceef1;
+    --toast-text: #16181d;
+    --toast-btn: #2f6fed;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: var(--bg-image);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a { color: var(--primary); text-decoration: none; }
+
+h1, h2 { margin: 0; font-family: var(--font-display); }
+
+/* 16px 以上，iPhone 點輸入框才不會自動放大畫面 */
+input, select, button, textarea { font: inherit; font-size: 16px; color: inherit; }
+
+button { cursor: pointer; }
+button:disabled { opacity: 0.35; cursor: default; }
+
+/* 小工具 class */
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.center { text-align: center; }
+.grow { flex: 1; min-width: 0; }
+.neg, .expense { color: var(--expense); }
+.income { color: var(--income); }
+.warn-text { color: var(--warn); }
+
+/* 隱藏數字輸入框的上下箭頭 */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

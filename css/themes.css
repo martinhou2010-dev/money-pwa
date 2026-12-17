@@ -1,0 +1,575 @@
+/* ===== 多風格主題系統（data-style × data-theme） ===== */
+
+/* =========================================================
+   1. 日系手帳（paper）— 暖紙感、細格點紋、奶茶大地色
+   ========================================================= */
+:root[data-style="paper"] {
+  --bg: #f6f1e7;
+  --bg-image: radial-gradient(rgba(130, 105, 80, 0.14) 1px, transparent 1px);
+  --card: #fffdf8;
+  --card-border: 1px solid #e4d9c8;
+  --text: #352b23;
+  --muted: #8a7a6b;
+  --border: #e7ddd0;
+  --track: #ede4d6;
+  --chip-bg: #f6f0e5;
+  --chip-border: 1px solid #e7ddd0;
+  --primary: #a85d38;
+  --primary-soft: #f4e6da;
+  --primary-text: #fffdf8;
+  --expense: #c64b3b;
+  --income: #3c8662;
+  --warn: #d48a28;
+  --danger: #c64b3b;
+  --danger-soft: #fae7e4;
+  --shadow: 0 2px 6px rgba(90, 68, 45, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 14px;
+  --summary-bg: linear-gradient(135deg, #8b5537, #68412b);
+  --summary-text: #fffaf2;
+  --summary-border: 1px solid rgba(255, 250, 242, 0.18);
+  --summary-shadow: 0 6px 16px rgba(104, 65, 43, 0.22);
+  --summary-divider: rgba(255, 250, 242, 0.28);
+  --tabbar-bg: rgba(255, 253, 248, 0.94);
+  --toast-bg: #352b23;
+  --toast-text: #fffdf8;
+  --toast-btn: #efb38a;
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  color-scheme: light;
+}
+:root[data-style="paper"] body {
+  background-size: 18px 18px;
+}
+
+:root[data-style="paper"][data-theme="dark"] {
+  --bg: #1e1a17;
+  --bg-image: radial-gradient(rgba(235, 215, 190, 0.08) 1px, transparent 1px);
+  --card: #29231e;
+  --card-border: 1px solid #3f362e;
+  --text: #f0e7db;
+  --muted: #a69889;
+  --border: #3d342c;
+  --track: #352d26;
+  --chip-bg: #221d18;
+  --chip-border: 1px solid #3d342c;
+  --primary: #d9895b;
+  --primary-soft: #3c2b20;
+  --primary-text: #1e1a17;
+  --expense: #ea7868;
+  --income: #63b58c;
+  --warn: #e5a54a;
+  --danger: #ea7868;
+  --danger-soft: #3f2522;
+  --shadow: none;
+  --summary-bg: linear-gradient(135deg, #6e422b, #4a2d1e);
+  --summary-text: #fbf4ea;
+  --summary-border: 1px solid rgba(240, 231, 219, 0.14);
+  --summary-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --tabbar-bg: rgba(41, 35, 30, 0.94);
+  --toast-bg: #f0e7db;
+  --toast-text: #1e1a17;
+  --toast-btn: #a85d38;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="paper"]:not([data-theme="light"]) {
+    --bg: #1e1a17;
+    --bg-image: radial-gradient(rgba(235, 215, 190, 0.08) 1px, transparent 1px);
+    --card: #29231e;
+    --card-border: 1px solid #3f362e;
+    --text: #f0e7db;
+    --muted: #a69889;
+    --border: #3d342c;
+    --track: #352d26;
+    --chip-bg: #221d18;
+    --chip-border: 1px solid #3d342c;
+    --primary: #d9895b;
+    --primary-soft: #3c2b20;
+    --primary-text: #1e1a17;
+    --expense: #ea7868;
+    --income: #63b58c;
+    --warn: #e5a54a;
+    --danger: #ea7868;
+    --danger-soft: #3f2522;
+    --shadow: none;
+    --summary-bg: linear-gradient(135deg, #6e422b, #4a2d1e);
+    --summary-text: #fbf4ea;
+    --summary-border: 1px solid rgba(240, 231, 219, 0.14);
+    --summary-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    --tabbar-bg: rgba(41, 35, 30, 0.94);
+    --toast-bg: #f0e7db;
+    --toast-text: #1e1a17;
+    --toast-btn: #a85d38;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   2. 可愛粉嫩（pastel）— 馬卡龍粉彩、大圓角、療癒感
+   ========================================================= */
+:root[data-style="pastel"] {
+  --bg: #fff5f8;
+  --bg-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 189, 216, 0.38) 0%, transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(186, 238, 224, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(255, 227, 179, 0.32) 0%, transparent 45%);
+  --card: #ffffff;
+  --card-border: 1.5px solid #f8dce6;
+  --text: #45323d;
+  --muted: #9a7f8e;
+  --border: #f6e2ea;
+  --track: #fcebf1;
+  --chip-bg: #fff7fa;
+  --chip-border: 1px solid #f7dce6;
+  --primary: #e85d93;
+  --primary-soft: #ffe6f0;
+  --primary-text: #ffffff;
+  --expense: #ee5d6c;
+  --income: #27b085;
+  --warn: #f4a438;
+  --danger: #ee5d6c;
+  --danger-soft: #ffe8eb;
+  --shadow: 0 6px 18px rgba(232, 93, 147, 0.09);
+  --radius: 22px;
+  --radius-sm: 16px;
+  --radius-lg: 26px;
+  --summary-bg: linear-gradient(135deg, #f2709c, #f69ab0 55%, #ffbe98);
+  --summary-text: #ffffff;
+  --summary-border: none;
+  --summary-shadow: 0 10px 24px rgba(242, 112, 156, 0.28);
+  --summary-divider: rgba(255, 255, 255, 0.32);
+  --tabbar-bg: rgba(255, 255, 255, 0.9);
+  --add-btn-bg: linear-gradient(135deg, #f2709c, #ff9a9e);
+  --toast-bg: #45323d;
+  --toast-text: #fff8fa;
+  --toast-btn: #ff9ec4;
+  color-scheme: light;
+}
+
+:root[data-style="pastel"][data-theme="dark"] {
+  --bg: #211820;
+  --bg-image:
+    radial-gradient(circle at 12% 8%, rgba(232, 93, 147, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(92, 207, 173, 0.12) 0%, transparent 40%);
+  --card: #2d212c;
+  --card-border: 1.5px solid #493647;
+  --text: #fceef4;
+  --muted: #b99cad;
+  --border: #443342;
+  --track: #3a2b39;
+  --chip-bg: #251b24;
+  --chip-border: 1px solid #443342;
+  --primary: #ff85b3;
+  --primary-soft: #482b3b;
+  --primary-text: #211820;
+  --expense: #ff808d;
+  --income: #5cd9ae;
+  --warn: #f8bb62;
+  --danger: #ff808d;
+  --danger-soft: #48272d;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  --summary-bg: linear-gradient(135deg, #b84474, #c9627e 60%, #cf7b6a);
+  --summary-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  --tabbar-bg: rgba(45, 33, 44, 0.92);
+  --add-btn-bg: linear-gradient(135deg, #ff85b3, #ffa69e);
+  --add-btn-color: #211820;
+  --toast-bg: #fceef4;
+  --toast-text: #211820;
+  --toast-btn: #c93d74;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="pastel"]:not([data-theme="light"]) {
+    --bg: #211820;
+    --bg-image:
+      radial-gradient(circle at 12% 8%, rgba(232, 93, 147, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(92, 207, 173, 0.12) 0%, transparent 40%);
+    --card: #2d212c;
+    --card-border: 1.5px solid #493647;
+    --text: #fceef4;
+    --muted: #b99cad;
+    --border: #443342;
+    --track: #3a2b39;
+    --chip-bg: #251b24;
+    --chip-border: 1px solid #443342;
+    --primary: #ff85b3;
+    --primary-soft: #482b3b;
+    --primary-text: #211820;
+    --expense: #ff808d;
+    --income: #5cd9ae;
+    --warn: #f8bb62;
+    --danger: #ff808d;
+    --danger-soft: #48272d;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    --summary-bg: linear-gradient(135deg, #b84474, #c9627e 60%, #cf7b6a);
+    --summary-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    --tabbar-bg: rgba(45, 33, 44, 0.92);
+    --add-btn-bg: linear-gradient(135deg, #ff85b3, #ffa69e);
+    --add-btn-color: #211820;
+    --toast-bg: #fceef4;
+    --toast-text: #211820;
+    --toast-btn: #c93d74;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   3. 復古漫畫 / 新粗野主義（brutal）— 粗框撞色、硬派偏移陰影
+   ========================================================= */
+:root[data-style="brutal"] {
+  --bg: #fff6d6;
+  --bg-image: none;
+  --card: #ffffff;
+  --card-border: 2px solid #141414;
+  --text: #141414;
+  --muted: #5a554c;
+  --border: #141414;
+  --track: #f2e8c4;
+  --chip-bg: #fff9e5;
+  --chip-border: 2px solid #141414;
+  --primary: #2b59ff;
+  --primary-soft: #dce5ff;
+  --primary-text: #ffffff;
+  --expense: #e63946;
+  --income: #0e9f57;
+  --warn: #e08600;
+  --danger: #e63946;
+  --danger-soft: #ffd9dc;
+  --shadow: 4px 4px 0 #141414;
+  --btn-border: 2px solid #141414;
+  --btn-shadow: 3px 3px 0 #141414;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 10px;
+  --summary-bg: #ffde59;
+  --summary-text: #141414;
+  --summary-border: 2px solid #141414;
+  --summary-shadow: 5px 5px 0 #141414;
+  --summary-divider: rgba(20, 20, 20, 0.28);
+  --tabbar-bg: #ffffff;
+  --tabbar-border: 2px solid #141414;
+  --add-btn-bg: #ff5c5c;
+  --add-btn-color: #ffffff;
+  --add-btn-border: 2px solid #141414;
+  --add-btn-shadow: 3px 3px 0 #141414;
+  --toast-bg: #141414;
+  --toast-text: #ffde59;
+  --toast-btn: #7ee8fa;
+  color-scheme: light;
+}
+:root[data-style="brutal"] .btn:active,
+:root[data-style="brutal"] .cat-btn:active,
+:root[data-style="brutal"] .tabbar .tab-add:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--border);
+  opacity: 1;
+}
+:root[data-style="brutal"] .segmented {
+  border: 2px solid var(--border);
+  background: var(--track);
+}
+:root[data-style="brutal"] .segmented button.active {
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--border);
+}
+:root[data-style="brutal"] .progress {
+  border: 1.5px solid var(--border);
+  height: 10px;
+}
+
+:root[data-style="brutal"][data-theme="dark"] {
+  --bg: #15151a;
+  --card: #21212a;
+  --card-border: 2px solid #f4f4f6;
+  --text: #f7f7fa;
+  --muted: #b0b0be;
+  --border: #f4f4f6;
+  --track: #2e2e3a;
+  --chip-bg: #181820;
+  --chip-border: 2px solid #f4f4f6;
+  --primary: #6384ff;
+  --primary-soft: #263161;
+  --primary-text: #ffffff;
+  --expense: #ff6370;
+  --income: #3be28e;
+  --warn: #ffbe3b;
+  --danger: #ff6370;
+  --danger-soft: #4a2026;
+  --shadow: 4px 4px 0 #f5d547;
+  --btn-border: 2px solid #f4f4f6;
+  --btn-shadow: 3px 3px 0 #f5d547;
+  --summary-bg: #f5d547;
+  --summary-text: #141414;
+  --summary-border: 2px solid #f4f4f6;
+  --summary-shadow: 5px 5px 0 #6384ff;
+  --summary-divider: rgba(20, 20, 20, 0.25);
+  --tabbar-bg: #21212a;
+  --tabbar-border: 2px solid #f4f4f6;
+  --add-btn-bg: #ff5c8a;
+  --add-btn-color: #ffffff;
+  --add-btn-border: 2px solid #f4f4f6;
+  --add-btn-shadow: 3px 3px 0 #f5d547;
+  --toast-bg: #f5d547;
+  --toast-text: #141414;
+  --toast-btn: #2b59ff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="brutal"]:not([data-theme="light"]) {
+    --bg: #15151a;
+    --card: #21212a;
+    --card-border: 2px solid #f4f4f6;
+    --text: #f7f7fa;
+    --muted: #b0b0be;
+    --border: #f4f4f6;
+    --track: #2e2e3a;
+    --chip-bg: #181820;
+    --chip-border: 2px solid #f4f4f6;
+    --primary: #6384ff;
+    --primary-soft: #263161;
+    --primary-text: #ffffff;
+    --expense: #ff6370;
+    --income: #3be28e;
+    --warn: #ffbe3b;
+    --danger: #ff6370;
+    --danger-soft: #4a2026;
+    --shadow: 4px 4px 0 #f5d547;
+    --btn-border: 2px solid #f4f4f6;
+    --btn-shadow: 3px 3px 0 #f5d547;
+    --summary-bg: #f5d547;
+    --summary-text: #141414;
+    --summary-border: 2px solid #f4f4f6;
+    --summary-shadow: 5px 5px 0 #6384ff;
+    --summary-divider: rgba(20, 20, 20, 0.25);
+    --tabbar-bg: #21212a;
+    --tabbar-border: 2px solid #f4f4f6;
+    --add-btn-bg: #ff5c8a;
+    --add-btn-color: #ffffff;
+    --add-btn-border: 2px solid #f4f4f6;
+    --add-btn-shadow: 3px 3px 0 #f5d547;
+    --toast-bg: #f5d547;
+    --toast-text: #141414;
+    --toast-btn: #2b59ff;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   4. 磨砂玻璃（glass）— 夢幻極光漸層底＋半透明毛玻璃卡片
+   ========================================================= */
+:root[data-style="glass"] {
+  --bg: #e8f0fe;
+  --bg-image:
+    radial-gradient(circle at 10% 12%, rgba(129, 140, 248, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(244, 114, 182, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 80% 88%, rgba(56, 189, 248, 0.34) 0%, transparent 48%),
+    linear-gradient(160deg, #eef2ff 0%, #f5f3ff 50%, #ecfeff 100%);
+  --card: rgba(255, 255, 255, 0.62);
+  --card-border: 1px solid rgba(255, 255, 255, 0.78);
+  --card-blur: blur(18px) saturate(160%);
+  --text: #1f2440;
+  --muted: #636b8c;
+  --border: rgba(120, 134, 180, 0.2);
+  --track: rgba(255, 255, 255, 0.55);
+  --chip-bg: rgba(255, 255, 255, 0.54);
+  --chip-border: 1px solid rgba(255, 255, 255, 0.72);
+  --primary: #5b5ce6;
+  --primary-soft: rgba(91, 92, 230, 0.14);
+  --primary-text: #ffffff;
+  --expense: #e5486d;
+  --income: #16a377;
+  --warn: #ea9215;
+  --danger: #e5486d;
+  --danger-soft: rgba(229, 72, 109, 0.14);
+  --shadow: 0 8px 28px rgba(79, 97, 168, 0.11);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-lg: 24px;
+  --summary-bg: linear-gradient(135deg, rgba(91, 92, 230, 0.86), rgba(147, 83, 211, 0.82), rgba(56, 189, 248, 0.82));
+  --summary-text: #ffffff;
+  --summary-border: 1px solid rgba(255, 255, 255, 0.48);
+  --summary-shadow: 0 12px 30px rgba(91, 92, 230, 0.26);
+  --summary-divider: rgba(255, 255, 255, 0.3);
+  --tabbar-bg: rgba(255, 255, 255, 0.65);
+  --tabbar-border: 1px solid rgba(255, 255, 255, 0.78);
+  --add-btn-bg: linear-gradient(135deg, #5b5ce6, #9353d3);
+  --toast-bg: rgba(31, 36, 64, 0.9);
+  --toast-text: #ffffff;
+  --toast-btn: #a5b4fc;
+  color-scheme: light;
+}
+
+:root[data-style="glass"][data-theme="dark"] {
+  --bg: #0f1526;
+  --bg-image:
+    radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 75% 88%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+    linear-gradient(160deg, #0d1222 0%, #161630 55%, #0e1d2b 100%);
+  --card: rgba(30, 38, 62, 0.56);
+  --card-border: 1px solid rgba(255, 255, 255, 0.14);
+  --card-blur: blur(18px) saturate(160%);
+  --text: #f0f4ff;
+  --muted: #9aa7c7;
+  --border: rgba(255, 255, 255, 0.12);
+  --track: rgba(255, 255, 255, 0.1);
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --chip-border: 1px solid rgba(255, 255, 255, 0.12);
+  --primary: #818cf8;
+  --primary-soft: rgba(129, 140, 248, 0.2);
+  --primary-text: #0f1526;
+  --expense: #ff6b90;
+  --income: #34d399;
+  --warn: #fbbf24;
+  --danger: #ff6b90;
+  --danger-soft: rgba(255, 107, 144, 0.18);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --summary-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.72), rgba(147, 51, 234, 0.68), rgba(14, 165, 233, 0.65));
+  --summary-border: 1px solid rgba(255, 255, 255, 0.22);
+  --summary-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --tabbar-bg: rgba(20, 26, 44, 0.68);
+  --tabbar-border: 1px solid rgba(255, 255, 255, 0.14);
+  --add-btn-bg: linear-gradient(135deg, #818cf8, #c084fc);
+  --add-btn-color: #0f1526;
+  --toast-bg: rgba(240, 244, 255, 0.94);
+  --toast-text: #0f1526;
+  --toast-btn: #4f46e5;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style="glass"]:not([data-theme="light"]) {
+    --bg: #0f1526;
+    --bg-image:
+      radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 88% 18%, rgba(236, 72, 153, 0.24) 0%, transparent 42%),
+      radial-gradient(circle at 75% 88%, rgba(14, 165, 233, 0.26) 0%, transparent 48%),
+      linear-gradient(160deg, #0d1222 0%, #161630 55%, #0e1d2b 100%);
+    --card: rgba(30, 38, 62, 0.56);
+    --card-border: 1px solid rgba(255, 255, 255, 0.14);
+    --card-blur: blur(18px) saturate(160%);
+    --text: #f0f4ff;
+    --muted: #9aa7c7;
+    --border: rgba(255, 255, 255, 0.12);
+    --track: rgba(255, 255, 255, 0.1);
+    --chip-bg: rgba(255, 255, 255, 0.07);
+    --chip-border: 1px solid rgba(255, 255, 255, 0.12);
+    --primary: #818cf8;
+    --primary-soft: rgba(129, 140, 248, 0.2);
+    --primary-text: #0f1526;
+    --expense: #ff6b90;
+    --income: #34d399;
+    --warn: #fbbf24;
+    --danger: #ff6b90;
+    --danger-soft: rgba(255, 107, 144, 0.18);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    --summary-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.72), rgba(147, 51, 234, 0.68), rgba(14, 165, 233, 0.65));
+    --summary-border: 1px solid rgba(255, 255, 255, 0.22);
+    --summary-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    --tabbar-bg: rgba(20, 26, 44, 0.68);
+    --tabbar-border: 1px solid rgba(255, 255, 255, 0.14);
+    --add-btn-bg: linear-gradient(135deg, #818cf8, #c084fc);
+    --add-btn-color: #0f1526;
+    --toast-bg: rgba(240, 244, 255, 0.94);
+    --toast-text: #0f1526;
+    --toast-btn: #4f46e5;
+    color-scheme: dark;
+  }
+}
+
+/* =========================================================
+   5. 賽博霓虹（cyber）— 預設暗黑霓虹（手動切淺色為全息實驗室）
+   ========================================================= */
+:root[data-style="cyber"] {
+  --bg: #090d16;
+  --bg-image:
+    radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(255, 46, 151, 0.14) 0%, transparent 40%),
+    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+  --card: rgba(16, 22, 36, 0.9);
+  --card-border: 1px solid rgba(0, 229, 255, 0.26);
+  --card-blur: blur(10px);
+  --text: #e6f4ff;
+  --muted: #7c93b4;
+  --border: rgba(0, 229, 255, 0.18);
+  --track: rgba(0, 229, 255, 0.1);
+  --chip-bg: rgba(9, 13, 22, 0.75);
+  --chip-border: 1px solid rgba(0, 229, 255, 0.22);
+  --primary: #00e5ff;
+  --primary-soft: rgba(0, 229, 255, 0.15);
+  --primary-text: #06131a;
+  --expense: #ff3d9a;
+  --income: #00f0a8;
+  --warn: #ffd13b;
+  --danger: #ff3d9a;
+  --danger-soft: rgba(255, 61, 154, 0.18);
+  --shadow: 0 0 20px rgba(0, 229, 255, 0.08);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 18px;
+  --summary-bg: linear-gradient(135deg, #0d1c36, #1d1038 65%, #2b1136);
+  --summary-text: #eef8ff;
+  --summary-border: 1px solid rgba(0, 229, 255, 0.55);
+  --summary-shadow: 0 0 26px rgba(0, 229, 255, 0.18), inset 0 0 20px rgba(255, 46, 151, 0.12);
+  --summary-divider: rgba(0, 229, 255, 0.28);
+  --tabbar-bg: rgba(11, 16, 28, 0.9);
+  --tabbar-border: 1px solid rgba(0, 229, 255, 0.28);
+  --add-btn-bg: linear-gradient(135deg, #00e5ff, #8b5cf6);
+  --add-btn-color: #06131a;
+  --add-btn-shadow: 0 0 18px rgba(0, 229, 255, 0.55);
+  --toast-bg: #121c30;
+  --toast-text: #00e5ff;
+  --toast-btn: #ff3d9a;
+  --font-num: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-style="cyber"] body {
+  background-size: auto, auto, 28px 28px, 28px 28px;
+}
+:root[data-style="cyber"] .summary-main {
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+
+/* 賽博霓虹：使用者明確選擇「淺色」時 → 全息白實驗室模式 */
+:root[data-style="cyber"][data-theme="light"] {
+  --bg: #edf5fb;
+  --bg-image:
+    radial-gradient(circle at 15% 10%, rgba(0, 184, 212, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14) 0%, transparent 40%),
+    linear-gradient(rgba(0, 150, 199, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 150, 199, 0.06) 1px, transparent 1px);
+  --card: rgba(255, 255, 255, 0.88);
+  --card-border: 1px solid rgba(0, 150, 199, 0.26);
+  --text: #0f1b2d;
+  --muted: #586e8a;
+  --border: rgba(0, 150, 199, 0.18);
+  --track: rgba(0, 150, 199, 0.1);
+  --chip-bg: #f4f9fd;
+  --chip-border: 1px solid rgba(0, 150, 199, 0.22);
+  --primary: #008eb3;
+  --primary-soft: rgba(0, 142, 179, 0.12);
+  --primary-text: #ffffff;
+  --expense: #d81b60;
+  --income: #00996d;
+  --warn: #d98200;
+  --danger: #d81b60;
+  --danger-soft: rgba(216, 27, 96, 0.1);
+  --shadow: 0 4px 16px rgba(0, 142, 179, 0.1);
+  --summary-bg: linear-gradient(135deg, #0b2545, #1e3a6d 60%, #4c1d95);
+  --summary-text: #ffffff;
+  --summary-border: 1px solid rgba(0, 229, 255, 0.45);
+  --summary-shadow: 0 8px 24px rgba(11, 37, 69, 0.22);
+  --tabbar-bg: rgba(255, 255, 255, 0.9);
+  --tabbar-border: 1px solid rgba(0, 150, 199, 0.22);
+  --add-btn-bg: linear-gradient(135deg, #00a8cc, #7c3aed);
+  --add-btn-color: #ffffff;
+  --add-btn-shadow: 0 6px 16px rgba(0, 168, 204, 0.35);
+  --toast-bg: #0f1b2d;
+  --toast-text: #e6f4ff;
+  --toast-btn: #38bdf8;
+  color-scheme: light;
+}
+:root[data-style="cyber"][data-theme="light"] .summary-main {
+  text-shadow: none;
+}

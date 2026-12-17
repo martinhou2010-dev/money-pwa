@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的記帳本</title>
+  <meta name="description" content="簡單好用、可離線使用的個人記帳 App">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f4f5f7">
+  <link rel="icon" href="icons/icon-192.png">
+
+  <!-- iOS 加入主畫面 -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="記帳本">
+
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("money-pwa-style");
+        var t = localStorage.getItem("money-pwa-theme");
+        var r = document.documentElement;
+        if (s && s !== "minimal") r.dataset.style = s;
+        if (t === "light" || t === "dark") r.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+  <!-- 每個頁面會被畫在這裡 -->
+  <main id="view" class="app"></main>
+
+  <!-- 底部導覽列 -->
+  <nav class="tabbar" aria-label="主選單">
+    <a href="#/home" data-tab="/home"><span class="tab-icon">🏠</span><span>首頁</span></a>
+    <a href="#/list" data-tab="/list"><span class="tab-icon">📋</span><span>明細</span></a>
+    <a href="#/edit" class="tab-add" aria-label="記一筆"><span>＋</span></a>
+    <a href="#/report" data-tab="/report"><span class="tab-icon">📊</span><span>報表</span></a>
+    <a href="#/settings" data-tab="/settings"><span class="tab-icon">⚙️</span><span>設定</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- type="module" 讓瀏覽器支援 import / export -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
